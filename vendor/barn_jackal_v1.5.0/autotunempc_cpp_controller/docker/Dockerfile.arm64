@@ -1,0 +1,47 @@
+# Reproducible ARM64 ROS 2 Humble build for Jetson Orin / Raspberry Pi 5.
+# Zero Python at runtime; RPATH resolves bundled libacados/libhpipm/libblasfeo via $ORIGIN/.. and $ORIGIN/../lib.
+FROM --platform=linux/arm64 ros:humble-ros-base-jammy
+
+SHELL ["/bin/bash", "-c"]
+ENV DEBIAN_FRONTEND=noninteractive
+ARG BLASFEO_TARGET=ARMV8A_ARM_CORTEX_A57
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential \
+      cmake \
+      git \
+      ca-certificates \
+      ros-humble-rclcpp-lifecycle \
+      ros-humble-lifecycle-msgs \
+      ros-humble-tf2-ros \
+      ros-humble-diagnostic-msgs \
+      ros-humble-nav2-core \
+      ros-humble-nav2-costmap-2d \
+      ros-humble-pluginlib \
+      ros-humble-tf2-geometry-msgs \
+      ros-humble-ament-cmake-gtest \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /ws
+COPY . /ws/src/autotunempc_cpp_controller
+
+RUN BLASFEO_TARGET="${BLASFEO_TARGET}" ACADOS_PREFIX=/opt/acados CLEANUP_SRC=1 \
+      bash /ws/src/autotunempc_cpp_controller/scripts/build_acados_arm64.sh
+
+ENV ACADOS_SOURCE_DIR=/opt/acados
+RUN source /opt/ros/humble/setup.bash \
+    && colcon build \
+       --packages-select autotunempc_cpp_controller \
+       --cmake-args \
+         -DCMAKE_BUILD_TYPE=Release \
+         -DAUTOTUNEMPC_USE_ACADOS=AUTO \
+         -DAUTOTUNEMPC_BUNDLE_ACADOS_LIBS=ON
+
+# Verify bundled CTest suite (including zero-alloc operator new check) during image build.
+RUN source /opt/ros/humble/setup.bash \
+    && source /ws/install/setup.bash \
+    && colcon test --packages-select autotunempc_cpp_controller --event-handlers console_direct+ \
+    && colcon test-result --all --verbose
+
+ENTRYPOINT ["/bin/bash", "-c", "source /opt/ros/humble/setup.bash && source /ws/install/setup.bash && exec \"$@\"", "--"]
+CMD ["ros2", "launch", "autotunempc_cpp_controller", "mpc_lifecycle.launch.py"]

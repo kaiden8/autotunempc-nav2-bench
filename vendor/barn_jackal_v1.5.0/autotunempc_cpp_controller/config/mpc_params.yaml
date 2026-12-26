@@ -1,0 +1,95 @@
+mpc_controller:
+  ros__parameters:
+    engine_commit: "70b0d17f975666e3e06c91a895cb0434743889b6"
+    plant: "IcrSkidSteerModel"
+    dt: 0.05
+    horizon: 30
+    odom_timeout_s: 0.15
+    odom_recovery_samples: 3
+    odom_qos: "sensor_data"
+    max_fallback_steps: 2
+    solve_overrun_s: 0.0
+    health_topic: "/mpc/health"
+    enable_stamped_cmd_vel: false
+    ackermann_twist_mode: "yaw_rate"
+    cmd_vel_frame_id: "base_link"
+    actuator_delay_steps: 0
+    enable_disturbance_observer: false
+    enable_body_velocity_eso: false
+    observer_gain: 0.25
+    d_hat_lpf_cutoff_hz: 1.0
+    d_hat_lpf_alpha: 0.0
+    d_hat_max: 0.0
+    transport_delay_s: 0.0
+    enable_stamp_latency_comp: false
+    obstacle_q_soften: 1.0
+    curvature_rd_boost: 1.0
+    robot_radius_m: 0.33335988060952987
+    enable_cbf_safety_filter: false
+    enable_tilt_guard: false
+    tilt_imu_topic: ""
+    tilt_imu_timeout_s: 0.5
+    cbf_lookahead_m: 0.08
+    cbf_extra_margin_m: 0.0
+    enable_scrub_envelope: false
+    max_spot_turn_radps: 0.8
+    scrub_speed_gain: 0.4
+    enable_braking_margin: false
+    max_brake_decel_mps2: 2.5
+    braking_delay_s: 0.08
+    enable_rollover_cap: false
+    max_lateral_accel_mps2: 3.0
+    enable_conformal_tube: false
+    goal_pos_tol: 0.035
+    goal_yaw_tol: 0.08
+    goal_reengage_factor: 1.5
+    ignore_goal_yaw: false
+    corridor_half_width: 1.8
+    obstacles: "[[2.8, 0.65, 0.38, 0.1], [5.6, -0.65, 0.38, 0.1], [7.8, 0.55, 0.34, 0.1]]"
+    solver_backend: "ipopt"
+    codegen: false
+    control_rate_hz: 0.0
+    cmd_vel_topic: "/cmd_vel"
+    odom_topic: "/odom"
+    accel_topic: "/mpc/accel_cmd"
+    odometry_kind: "nav_msgs"
+    path_topic: "/plan"
+    planned_path_topic: "/mpc/planned_path"
+    horizon_topic: "/mpc/horizon"
+    plant_parameters:
+      dt: 0.05
+      slip: 0.16
+      speed_floor_smoothing: 0.001
+    x_min: [-30.0, -30.0, -6.2831853]
+    x_max: [30.0, 30.0, 6.2831853]
+    u_min: [-0.35, -1.9]
+    u_max: [0.5, 1.9]
+    du_min: [-0.35, -0.55]
+    du_max: [0.35, 0.55]
+    Q: [14.0, 0.0, 0.0, 0.0, 14.0, 0.0, 0.0, 0.0, 3.5]
+    R: [0.08, 0.0, 0.0, 0.15]
+    Rd: [0.1, 0.0, 0.0, 0.2]
+    R_du: [0.1, 0.0, 0.0, 0.2]
+    Qf: [45.0, 0.0, 0.0, 0.0, 45.0, 0.0, 0.0, 0.0, 14.0]
+    global_frame: "map"
+    odom_frame: "odom"
+    base_frame: "base_link"
+    transform_tolerance: 0.2
+    use_sim_time: false
+planner:
+  ros__parameters:
+    replan_period_s: 0.25
+    replan_tube_m: 0.55
+    odom_topic: "/odom"
+    goal_topic: "/goal_pose"
+    obstacle_topic: "/obstacles"
+    costmap_topic: ""
+    planned_path_topic: "/mpc/planned_path"
+    corridor_topic: "/mpc/corridors"
+    plan_ok_topic: "/mpc/plan_ok"
+    odom_timeout_s: 0.5
+    global_frame: "map"
+    odom_frame: "odom"
+    base_frame: "base_link"
+    transform_tolerance: 0.2
+    use_sim_time: false

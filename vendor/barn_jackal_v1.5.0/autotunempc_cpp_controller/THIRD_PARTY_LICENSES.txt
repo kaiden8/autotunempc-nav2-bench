@@ -1,0 +1,72 @@
+AutoTuneMPC Exported C++20 Package — Third-Party Software Notices
+==================================================================
+
+1. Generated C99 / C++20 Code & CasADi Code-Generation Notice
+-------------------------------------------------------------
+The generated C99 files under `c_generated_code/` (`mpc_f_disc.c`, `mpc_bundle.c`,
+and `acados` model expressions) are self-contained ANSI C99 mathematical functions
+emitted at export time. They do NOT link against, include, or depend on the CasADi
+runtime library (`libcasadi`), and carry no LGPL-3.0 runtime obligation.
+
+2. acados (`libacados.so` — linked when built with AUTOTUNEMPC_USE_ACADOS=ON/AUTO)
+----------------------------------------------------------------------------------
+Upstream: https://github.com/acados/acados
+Copyright (c) 2019-2025 syscop / University of Freiburg (Robin Verschueren,
+Gianluca Frison, Dimitris Kouzoupis, Jonathan Frey, Niels van Duijkeren,
+ Andrea Zanelli, Branimir Novoselnik, Thorbjorn Albrecht, Rien Quirynen,
+Moritz Diehl, and contributors).
+License: BSD-2-Clause
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+3. HPIPM (`libhpipm.so` — active QP solver: PARTIAL_CONDENSING_HPIPM)
+---------------------------------------------------------------------
+Upstream: https://github.com/giaf/hpipm
+Copyright (c) 2019-2025 Gianluca Frison and contributors.
+License: BSD-2-Clause (same terms as Section 2 above).
+
+4. BLASFEO (`libblasfeo.so`)
+----------------------------
+Upstream: https://github.com/giaf/blasfeo
+Copyright (c) 2019-2025 Gianluca Frison and contributors.
+License: BSD-2-Clause (same terms as Section 2 above).
+
+5. Conditional Notice: qpOASES (`libqpOASES_e.so` — NOT built or required by default)
+-------------------------------------------------------------------------------------
+Upstream: https://github.com/coin-or/qpOASES
+Copyright (c) 2007-2017 Hans Joachim Ferreau, Andreas Potschka, Christian Kirches,
+and contributors.
+License: GNU Lesser General Public License v2.1 (LGPL-2.1)
+
+IMPORTANT: This exported solver uses `PARTIAL_CONDENSING_HPIPM` (BSD-2-Clause) and
+does NOT call qpOASES. `scripts/build_acados_arm64.sh` builds acados with
+`-DACADOS_WITH_QPOASES=OFF` by default, so `libqpOASES_e.so` is neither compiled
+nor bundled, keeping all bundled `.so` binaries 100% BSD-2-Clause.
+If you instead link against an external `acados` installation that was compiled
+with `-DACADOS_WITH_QPOASES=ON` and bundle `libqpOASES_e.so`, LGPL-2.1 dynamic
+linking terms apply solely to `libqpOASES_e.so`.
+
+6. ROS 2 & Nav2 System Libraries (dynamically linked from target `/opt/ros/<distro>`)
+-------------------------------------------------------------------------------------
+`rclcpp`, `rclcpp_lifecycle`, `lifecycle_msgs`, `geometry_msgs`, `nav_msgs`,
+`std_msgs`, `diagnostic_msgs`, `tf2`, `tf2_ros`, `tf2_geometry_msgs`, `nav2_core`,
+`nav2_costmap_2d`, and `pluginlib` are distributed by Open Robotics / Nav2
+contributors under the Apache License 2.0 (and BSD-3-Clause for legacy `tf2` /
+`nav2_core` headers) and are not bundled inside this archive.

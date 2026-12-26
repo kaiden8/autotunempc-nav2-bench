@@ -1,0 +1,256 @@
+# SIMULATION Phase B — AutoTuneMPC + 2D LiDAR Tracker (Tier 2 real-sensor dynamic feed).
+# Identical to nav2_autotunempc_scan_only.yaml + enable_dynamic_obstacle_feed on /mpc/dynamic_obstacles.
+
+bt_navigator:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    global_frame: odom
+    robot_base_frame: base_link
+    odom_topic: platform/odom/filtered
+    bt_loop_duration: 10
+    default_server_timeout: 20
+    wait_for_service_timeout: 1000
+    action_server_result_timeout: 900.0
+    navigators: ["navigate_to_pose", "navigate_through_poses"]
+    navigate_to_pose:
+      plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
+    navigate_through_poses:
+      plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
+    error_code_names:
+      - compute_path_error_code
+      - follow_path_error_code
+
+controller_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    controller_frequency: 20.0
+    min_x_velocity_threshold: 0.001
+    min_y_velocity_threshold: 0.5
+    min_theta_velocity_threshold: 0.001
+    failure_tolerance: 0.3
+    progress_checker_plugins: ["progress_checker"]
+    goal_checker_plugins: ["general_goal_checker"]
+    controller_plugins: ["FollowPath"]
+    use_realtime_priority: false
+    progress_checker:
+      plugin: "nav2_controller::SimpleProgressChecker"
+      required_movement_radius: 0.5
+      movement_time_allowance: 10.0
+    general_goal_checker:
+      stateful: true
+      plugin: "nav2_controller::SimpleGoalChecker"
+      xy_goal_tolerance: 0.25
+      yaw_goal_tolerance: 0.25
+    FollowPath:
+      plugin: "autotunempc::MpcNav2Controller"
+      control_rate_hz: 20.0
+      odom_timeout_s: 0.15
+      odom_recovery_samples: 3
+      frozen_stamp_limit: 5
+      max_fallback_steps: 6
+      enable_disturbance_observer: false
+      enable_body_velocity_eso: false
+      enable_online_terrain_adaptation: false
+      terrain_imu_topic: "/imu/data"
+      enable_tilt_guard: false
+      tilt_imu_topic: ""
+      tilt_imu_timeout_s: 0.5
+      observer_gain: 0.25
+      d_hat_lpf_cutoff_hz: 1.0
+      d_hat_lpf_alpha: 0.0
+      d_hat_max: 0.0
+      observer_clip: [0.5, 0.5, 0.35]
+      transport_delay_s: 0.0
+      enable_stamp_latency_comp: false
+      obstacle_q_soften: 1.0
+      curvature_rd_boost: 3.5
+      enable_cbf_safety_filter: true
+      cbf_lookahead_m: 0.05
+      cbf_gamma: 1.8
+      hull_half_len_m: 0.254
+      hull_half_wid_m: 0.2159
+      cbf_extra_margin_m: 0.05
+      enable_dynamic_obstacle_feed: true
+      dynamic_obstacle_topic: "/mpc/dynamic_obstacles"
+      health_publish_hz: 20.0
+      enable_scrub_envelope: false
+      max_spot_turn_radps: 0.6
+      scrub_speed_gain: 0.4
+      enable_braking_margin: false
+      max_brake_decel_mps2: 0.8
+      braking_delay_s: 0.08
+      enable_rollover_cap: false
+      max_lateral_accel_mps2: 0.8
+      enable_conformal_tube: false
+      transform_tolerance: 0.2
+      local_obstacle_radius_m: 3.0
+      robot_radius_m: 0.36
+      footprint_radius_m: 0.36
+      inscribed_radius_m: 0.216
+      safety_margin_m: 0.06
+      obstacle_margin_m: 0.24
+      enable_corridor_hysteresis: true
+      corridor_hysteresis_m: 0.06
+      corridor_immediate_safety_m: 0.10
+      corridor_persist_match_m: 0.20
+      corridor_teleport_reset_m: 1.25
+      max_lateral_accel: 0.8
+      decel_limit: 0.8
+      max_lin_accel: 3.0
+      max_ang_accel: 3.5
+      cmd_slew_scale: 1.0
+      path_smooth_passes: 3
+      enable_horizon_sgf: false
+      enable_internal_goal_latch: false
+      stall_timeout_s: 10.0
+      stall_min_progress_m: 0.05
+      rotate_to_goal_xy_tol: 0.22
+      rotate_to_goal_gain: 2.2
+      rotate_to_goal_min_w: 0.25
+      goal_pos_tol: 0.035
+      goal_yaw_tol: 0.08
+      ignore_goal_yaw: false
+      jitter_log_csv_path: ""
+      jitter_ring_capacity: 8192
+      enable_mlockall: false
+      rt_priority: 0
+      u_min: [-0.35, -1.9]
+      u_max: [0.5, 1.9]
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      enable_stamped_cmd_vel: true
+      update_frequency: 10.0
+      publish_frequency: 5.0
+      global_frame: odom
+      robot_base_frame: base_link
+      rolling_window: true
+      static_map: false
+      width: 8
+      height: 8
+      resolution: 0.05
+      footprint: "[ [0.254, 0.2159], [0.254, -0.2159], [-0.254, -0.2159], [-0.254, 0.2159] ]"
+      always_send_full_costmap: true
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /sensors/lidar2d_0/scan
+          max_obstacle_height: 2.0
+          clearing: true
+          marking: true
+          inf_is_valid: true
+          data_type: "LaserScan"
+          raytrace_max_range: 5.5
+          raytrace_min_range: 0.0
+          obstacle_max_range: 5.0
+          obstacle_min_range: 0.0
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 4.0
+        inflation_radius: 0.55
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      height: 40
+      width: 40
+      origin_x: -20.0
+      origin_y: -20.0
+      static_map: false
+      rolling_window: false
+      enable_stamped_cmd_vel: true
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_link
+      footprint: "[ [0.254, 0.2159], [0.254, -0.2159], [-0.254, -0.2159], [-0.254, 0.2159] ]"
+      resolution: 0.05
+      track_unknown_space: true
+      always_send_full_costmap: true
+      plugins: ["obstacle_layer", "inflation_layer"]
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        observation_sources: scan
+        scan:
+          topic: /sensors/lidar2d_0/scan
+          max_obstacle_height: 2.0
+          clearing: true
+          marking: true
+          inf_is_valid: true
+          data_type: "LaserScan"
+          raytrace_max_range: 5.5
+          raytrace_min_range: 0.0
+          obstacle_max_range: 5.0
+          obstacle_min_range: 0.0
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 4.0
+        inflation_radius: 0.55
+
+planner_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+smoother_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    smoother_plugins: ["simple_smoother"]
+    simple_smoother:
+      plugin: "nav2_smoother::SimpleSmoother"
+      tolerance: 1.0e-10
+      max_its: 1000
+      do_refinement: true
+
+behavior_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: ["spin", "backup", "drive_on_heading", "assisted_teleop", "wait"]
+    spin:
+      plugin: "nav2_behaviors::Spin"
+    backup:
+      plugin: "nav2_behaviors::BackUp"
+    drive_on_heading:
+      plugin: "nav2_behaviors::DriveOnHeading"
+    wait:
+      plugin: "nav2_behaviors::Wait"
+    assisted_teleop:
+      plugin: "nav2_behaviors::AssistedTeleop"
+    global_frame: odom
+    local_frame: odom
+    robot_base_frame: base_link
+    transform_tolerance: 0.1
+    simulate_ahead_time: 2.0
+    max_rotational_vel: 1.0
+    min_rotational_vel: 0.2
+    rotational_acc_lim: 0.5
+
+velocity_smoother:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    smoothing_frequency: 20.0
+    scale_velocities: False
+    feedback: "OPEN_LOOP"
+    max_velocity: [2.0, 0.0, 4.0]
+    min_velocity: [-2.0, 0.0, -4.0]
+    max_accel: [20.0, 0.0, 25.0]
+    max_decel: [-20.0, 0.0, -25.0]
+    odom_topic: "platform/odom/filtered"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 1.0

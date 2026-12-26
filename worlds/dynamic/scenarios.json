@@ -1,0 +1,241 @@
+{
+  "environment": "SIMULATION",
+  "obstacle_model": "kinematic collision-enabled cylinder moved by /world/<name>/set_pose",
+  "actor_models": false,
+  "scenarios": {
+    "crossing_corridor": {
+      "world": "crossing_corridor",
+      "map": "crossing_corridor",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        6.6,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 240.0,
+      "obstacle_radius_m": 0.3,
+      "obstacle_height_m": 0.9,
+      "scan_plane_z_m": 0.1395,
+      "description": "Two kinematic cylinders ping-pong between y=-0.72 and y=+0.72 so they are still moving when TB4 reaches x=2.5 m and x=4.4 m.",
+      "offsets": [
+        {
+          "id": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "pingpong_y",
+              "x0": 2.5,
+              "y0": -0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.55,
+              "delay_s": 0.0
+            },
+            {
+              "name": "dyn_obs_1",
+              "mode": "pingpong_y",
+              "x0": 4.4,
+              "y0": 0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.55,
+              "delay_s": 1.0
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "pingpong_y",
+              "x0": 2.5,
+              "y0": -0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.65,
+              "delay_s": 1.0
+            },
+            {
+              "name": "dyn_obs_1",
+              "mode": "pingpong_y",
+              "x0": 4.4,
+              "y0": 0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.7,
+              "delay_s": 2.0
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "pingpong_y",
+              "x0": 2.5,
+              "y0": -0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.75,
+              "delay_s": 2.0
+            },
+            {
+              "name": "dyn_obs_1",
+              "mode": "pingpong_y",
+              "x0": 4.4,
+              "y0": 0.72,
+              "y_min": -0.72,
+              "y_max": 0.72,
+              "speed": 0.8,
+              "delay_s": 2.0
+            }
+          ]
+        }
+      ]
+    },
+    "oncoming_hallway": {
+      "world": "oncoming_hallway",
+      "map": "oncoming_hallway",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "timeout_s": 240.0,
+      "obstacle_radius_m": 0.3,
+      "obstacle_height_m": 0.9,
+      "scan_plane_z_m": 0.1395,
+      "description": "One kinematic cylinder holds at (6.4, 0.0) until TB4 reaches x>=1.0 m, then moves head-on toward (0.5, 0.0) at 0.55 m/s in a 2.00 m hallway.",
+      "offsets": [
+        {
+          "id": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 6.4,
+              "y0": 0.0,
+              "x1": 0.5,
+              "y1": 0.0,
+              "speed": 0.55,
+              "delay_s": 0.0,
+              "trigger_robot_x": 1.0
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 6.4,
+              "y0": 0.0,
+              "x1": 0.5,
+              "y1": 0.0,
+              "speed": 0.55,
+              "delay_s": 1.2,
+              "trigger_robot_x": 1.0
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 6.4,
+              "y0": 0.0,
+              "x1": 0.5,
+              "y1": 0.0,
+              "speed": 0.55,
+              "delay_s": 2.4,
+              "trigger_robot_x": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "blind_corner_ambush": {
+      "world": "blind_corner_ambush",
+      "map": "blind_corner_ambush",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        4.1,
+        4.4,
+        1.5708
+      ],
+      "timeout_s": 240.0,
+      "obstacle_radius_m": 0.3,
+      "obstacle_height_m": 0.9,
+      "scan_plane_z_m": 0.1395,
+      "description": "A kinematic cylinder holds hidden at (4.10, 3.40) until TB4 reaches x>=2.2 m, then moves down to (4.10, 0.35) at 0.65 m/s as the robot rounds the corner.",
+      "offsets": [
+        {
+          "id": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 4.1,
+              "y0": 3.4,
+              "x1": 4.1,
+              "y1": 0.35,
+              "speed": 0.65,
+              "delay_s": 0.0,
+              "trigger_robot_x": 2.2
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 4.1,
+              "y0": 3.4,
+              "x1": 4.1,
+              "y1": 0.35,
+              "speed": 0.65,
+              "delay_s": 0.8,
+              "trigger_robot_x": 2.2
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "mode": "trigger_lerp",
+              "x0": 4.1,
+              "y0": 3.4,
+              "x1": 4.1,
+              "y1": 0.35,
+              "speed": 0.65,
+              "delay_s": 1.6,
+              "trigger_robot_x": 2.2
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

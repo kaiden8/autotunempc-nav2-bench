@@ -1,0 +1,2448 @@
+{
+  "environment": "SIMULATION",
+  "suite": "jazzy-dynamic-jackal",
+  "platform": "clearpath_jackal",
+  "speed_cap_mps": 0.5,
+  "obstacle_model": "non-kinematic dynamic rigid cylinder driven by gz-sim-velocity-control-system",
+  "set_entity_pose_used": false,
+  "obstacle_radius_m": 0.25,
+  "obstacle_height_m": 1.2,
+  "scenarios": {
+    "perpendicular_crossing": {
+      "world": "perpendicular_crossing",
+      "sdf": "perpendicular_crossing.sdf",
+      "kind": "non_reactive",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        9.0,
+        0.0,
+        0.0
+      ],
+      "t_opt_s": 18.0,
+      "timeout_s": 45.0,
+      "obstacle_radius_m": 0.25,
+      "walls": [
+        {
+          "name": "wall_west",
+          "cx": -1.3,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 3.4
+        },
+        {
+          "name": "wall_east",
+          "cx": 10.7,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 3.4
+        },
+        {
+          "name": "wall_n0",
+          "cx": 0.9,
+          "cy": 1.6,
+          "sx": 4.2,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_n1",
+          "cx": 5.0,
+          "cy": 1.6,
+          "sx": 2.0,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_n2",
+          "cx": 8.8,
+          "cy": 1.6,
+          "sx": 3.6,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_n0_back",
+          "cx": 3.5,
+          "cy": 1.9,
+          "sx": 1.2,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_n0_l",
+          "cx": 2.95,
+          "cy": 1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_n0_r",
+          "cx": 4.05,
+          "cy": 1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_n1_back",
+          "cx": 6.5,
+          "cy": 1.9,
+          "sx": 1.2,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_n1_l",
+          "cx": 5.95,
+          "cy": 1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_n1_r",
+          "cx": 7.05,
+          "cy": 1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "wall_s0",
+          "cx": 0.9,
+          "cy": -1.6,
+          "sx": 4.2,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_s1",
+          "cx": 5.0,
+          "cy": -1.6,
+          "sx": 2.0,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_s2",
+          "cx": 8.8,
+          "cy": -1.6,
+          "sx": 3.6,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_s0_back",
+          "cx": 3.5,
+          "cy": -1.9,
+          "sx": 1.2,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_s0_l",
+          "cx": 2.95,
+          "cy": -1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_s0_r",
+          "cx": 4.05,
+          "cy": -1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_s1_back",
+          "cx": 6.5,
+          "cy": -1.9,
+          "sx": 1.2,
+          "sy": 0.2
+        },
+        {
+          "name": "alcove_s1_l",
+          "cx": 5.95,
+          "cy": -1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        },
+        {
+          "name": "alcove_s1_r",
+          "cx": 7.05,
+          "cy": -1.75,
+          "sx": 0.1,
+          "sy": 0.5
+        }
+      ],
+      "seeds": [
+        {
+          "seed": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": 0.3175,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.55,
+              "dwell_s": 1.2,
+              "phase_s": 8.5318
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": 1.35,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.75,
+              "dwell_s": 1.2,
+              "phase_s": 3.7333
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": -0.522,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.58,
+              "dwell_s": 1.2,
+              "phase_s": 1.6
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": -1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.72,
+              "dwell_s": 1.2,
+              "phase_s": 9.825
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": 0.67,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.6,
+              "dwell_s": 1.2,
+              "phase_s": 7.3333
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": 1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.68,
+              "dwell_s": 1.2,
+              "phase_s": 5.1765
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": -0.82,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.62,
+              "dwell_s": 1.2,
+              "phase_s": 1.0161
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": -1.1875,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.65,
+              "dwell_s": 1.2,
+              "phase_s": 0.4038
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": 1.0325,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.65,
+              "dwell_s": 1.2,
+              "phase_s": 6.3038
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": 0.74,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.6,
+              "dwell_s": 1.2,
+              "phase_s": 7.2167
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": -1.187,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.67,
+              "dwell_s": 1.2,
+              "phase_s": 0.3925
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": -0.464,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.58,
+              "dwell_s": 1.2,
+              "phase_s": 1.7
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": 1.405,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.7,
+              "dwell_s": 1.2,
+              "phase_s": 5.4071
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": 0.1675,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.55,
+              "dwell_s": 1.2,
+              "phase_s": 8.8045
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": -1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.72,
+              "dwell_s": 1.2,
+              "phase_s": 10.2972
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": -1.1489,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.63,
+              "dwell_s": 1.2,
+              "phase_s": 0.4779
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": 1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.74,
+              "dwell_s": 1.2,
+              "phase_s": 4.7473
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": 1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.7,
+              "dwell_s": 1.2,
+              "phase_s": 5.03
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 3.5,
+              "y0": -1.45,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.75,
+              "dwell_s": 1.2,
+              "phase_s": 9.9633
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "pingpong_dwell_y",
+              "x0": 6.5,
+              "y0": -1.4138,
+              "y_min": -1.45,
+              "y_max": 1.45,
+              "speed": 0.66,
+              "dwell_s": 1.2,
+              "phase_s": 0.0548
+            }
+          ]
+        }
+      ]
+    },
+    "head_on_hallway": {
+      "world": "head_on_hallway",
+      "sdf": "head_on_hallway.sdf",
+      "kind": "non_reactive",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        9.5,
+        0.0,
+        0.0
+      ],
+      "t_opt_s": 19.0,
+      "timeout_s": 45.0,
+      "obstacle_radius_m": 0.25,
+      "walls": [
+        {
+          "name": "wall_north",
+          "cx": 4.75,
+          "cy": 1.3,
+          "sx": 12.6,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_south",
+          "cx": 4.75,
+          "cy": -1.3,
+          "sx": 12.6,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_west",
+          "cx": -1.45,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 2.8
+        },
+        {
+          "name": "wall_east",
+          "cx": 10.95,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 2.8
+        }
+      ],
+      "seeds": [
+        {
+          "seed": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": -0.24,
+              "waypoints": [
+                [
+                  8.5,
+                  -0.24
+                ],
+                [
+                  -0.5,
+                  -0.24
+                ]
+              ],
+              "speed": 0.55,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": -0.2,
+              "waypoints": [
+                [
+                  8.5,
+                  -0.2
+                ],
+                [
+                  -0.5,
+                  -0.2
+                ]
+              ],
+              "speed": 0.57,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": -0.16,
+              "waypoints": [
+                [
+                  8.5,
+                  -0.16
+                ],
+                [
+                  -0.5,
+                  -0.16
+                ]
+              ],
+              "speed": 0.6,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": -0.12,
+              "waypoints": [
+                [
+                  8.5,
+                  -0.12
+                ],
+                [
+                  -0.5,
+                  -0.12
+                ]
+              ],
+              "speed": 0.62,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": -0.08,
+              "waypoints": [
+                [
+                  8.5,
+                  -0.08
+                ],
+                [
+                  -0.5,
+                  -0.08
+                ]
+              ],
+              "speed": 0.65,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": 0.08,
+              "waypoints": [
+                [
+                  8.5,
+                  0.08
+                ],
+                [
+                  -0.5,
+                  0.08
+                ]
+              ],
+              "speed": 0.55,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": 0.12,
+              "waypoints": [
+                [
+                  8.5,
+                  0.12
+                ],
+                [
+                  -0.5,
+                  0.12
+                ]
+              ],
+              "speed": 0.58,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": 0.16,
+              "waypoints": [
+                [
+                  8.5,
+                  0.16
+                ],
+                [
+                  -0.5,
+                  0.16
+                ]
+              ],
+              "speed": 0.61,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": 0.2,
+              "waypoints": [
+                [
+                  8.5,
+                  0.2
+                ],
+                [
+                  -0.5,
+                  0.2
+                ]
+              ],
+              "speed": 0.63,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 8.5,
+              "y0": 0.24,
+              "waypoints": [
+                [
+                  8.5,
+                  0.24
+                ],
+                [
+                  -0.5,
+                  0.24
+                ]
+              ],
+              "speed": 0.65,
+              "trigger_robot_x": 0.8,
+              "delay_s": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    "blind_corner_emergence": {
+      "world": "blind_corner_emergence",
+      "sdf": "blind_corner_emergence.sdf",
+      "kind": "non_reactive",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        4.9,
+        6.8,
+        1.5708
+      ],
+      "t_opt_s": 23.4,
+      "timeout_s": 45.0,
+      "obstacle_radius_m": 0.25,
+      "walls": [
+        {
+          "name": "wall_south",
+          "cx": 2.55,
+          "cy": -1.4,
+          "sx": 7.7,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_north_east_leg",
+          "cx": 1.15,
+          "cy": 1.4,
+          "sx": 4.9,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_west",
+          "cx": -1.3,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 3.0
+        },
+        {
+          "name": "wall_inner_north",
+          "cx": 3.5,
+          "cy": 4.75,
+          "sx": 0.2,
+          "sy": 6.9
+        },
+        {
+          "name": "wall_outer_east",
+          "cx": 6.3,
+          "cy": 3.35,
+          "sx": 0.2,
+          "sy": 9.7
+        },
+        {
+          "name": "wall_north_cap",
+          "cx": 4.9,
+          "cy": 8.1,
+          "sx": 3.0,
+          "sy": 0.2
+        }
+      ],
+      "seeds": [
+        {
+          "seed": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.15,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.15,
+                  3.6
+                ],
+                [
+                  4.15,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.75,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.0
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.2,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.2,
+                  3.6
+                ],
+                [
+                  4.2,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.72,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.1
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.25,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.25,
+                  3.6
+                ],
+                [
+                  4.25,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.7,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.2
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.3,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.3,
+                  3.6
+                ],
+                [
+                  4.3,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.68,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.3
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.35,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.35,
+                  3.6
+                ],
+                [
+                  4.35,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.65,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.4
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.4,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.4,
+                  3.6
+                ],
+                [
+                  4.4,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.63,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.5
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.45,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.45,
+                  3.6
+                ],
+                [
+                  4.45,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.6,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.6
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.5,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.5,
+                  3.6
+                ],
+                [
+                  4.5,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.58,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.7
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.55,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.55,
+                  3.6
+                ],
+                [
+                  4.55,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.55,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.8
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "trigger_waypoints",
+              "x0": 4.32,
+              "y0": 3.6,
+              "waypoints": [
+                [
+                  4.32,
+                  3.6
+                ],
+                [
+                  4.32,
+                  -0.55
+                ],
+                [
+                  -0.5,
+                  -0.55
+                ]
+              ],
+              "speed": 0.67,
+              "trigger_robot_x": 2.4,
+              "delay_s": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    "multi_agent_plaza": {
+      "world": "multi_agent_plaza",
+      "sdf": "multi_agent_plaza.sdf",
+      "kind": "hybrid",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        8.5,
+        0.0,
+        0.0
+      ],
+      "t_opt_s": 17.0,
+      "timeout_s": 45.0,
+      "obstacle_radius_m": 0.25,
+      "walls": [
+        {
+          "name": "wall_north",
+          "cx": 4.25,
+          "cy": 5.1,
+          "sx": 10.4,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_south",
+          "cx": 4.25,
+          "cy": -5.1,
+          "sx": 10.4,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_west",
+          "cx": -0.85,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 10.4
+        },
+        {
+          "name": "wall_east",
+          "cx": 9.35,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 10.4
+        }
+      ],
+      "seeds": [
+        {
+          "seed": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 2.3795,
+              "y0": -3.0607,
+              "p0": [
+                2.05,
+                -3.6
+              ],
+              "p1": [
+                6.45,
+                3.6
+              ],
+              "speed": 0.6,
+              "phase_s": 26.8984
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 4.6459,
+              "y0": -0.6478,
+              "p0": [
+                2.05,
+                3.6
+              ],
+              "p1": [
+                6.45,
+                -3.6
+              ],
+              "speed": 0.6,
+              "phase_s": 19.8667
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.4,
+              "waypoints": [
+                [
+                  1.8,
+                  2.4
+                ],
+                [
+                  6.9,
+                  -3.0
+                ]
+              ],
+              "speed": 0.55,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 3.2,
+              "waypoints": [
+                [
+                  6.9,
+                  3.2
+                ],
+                [
+                  1.8,
+                  -2.2
+                ]
+              ],
+              "speed": 0.57,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.8299,
+              "y0": -2.7085,
+              "p0": [
+                6.35,
+                -3.6
+              ],
+              "p1": [
+                2.15,
+                3.6
+              ],
+              "speed": 0.64,
+              "phase_s": 24.2804
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 3.6612,
+              "y0": -1.0093,
+              "p0": [
+                6.35,
+                3.6
+              ],
+              "p1": [
+                2.15,
+                -3.6
+              ],
+              "speed": 0.64,
+              "phase_s": 17.7683
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 3.2,
+              "waypoints": [
+                [
+                  1.8,
+                  3.2
+                ],
+                [
+                  6.9,
+                  -2.2
+                ]
+              ],
+              "speed": 0.58,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.4,
+              "waypoints": [
+                [
+                  6.9,
+                  2.4
+                ],
+                [
+                  1.8,
+                  -3.0
+                ]
+              ],
+              "speed": 0.6,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 2.9465,
+              "y0": -2.3464,
+              "p0": [
+                2.25,
+                -3.6
+              ],
+              "p1": [
+                6.25,
+                3.6
+              ],
+              "speed": 0.68,
+              "phase_s": 21.9813
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.0172,
+              "y0": -1.3809,
+              "p0": [
+                2.25,
+                3.6
+              ],
+              "p1": [
+                6.25,
+                -3.6
+              ],
+              "speed": 0.68,
+              "phase_s": 15.925
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.6,
+              "waypoints": [
+                [
+                  1.8,
+                  2.6
+                ],
+                [
+                  6.9,
+                  -2.8
+                ]
+              ],
+              "speed": 0.6,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 3.0,
+              "waypoints": [
+                [
+                  6.9,
+                  3.0
+                ],
+                [
+                  1.8,
+                  -2.4
+                ]
+              ],
+              "speed": 0.54,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.6745,
+              "y0": -2.2297,
+              "p0": [
+                6.55,
+                -3.6
+              ],
+              "p1": [
+                1.95,
+                3.6
+              ],
+              "speed": 0.72,
+              "phase_s": 21.3467
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 3.2914,
+              "y0": -1.5004,
+              "p0": [
+                6.55,
+                3.6
+              ],
+              "p1": [
+                1.95,
+                -3.6
+              ],
+              "speed": 0.72,
+              "phase_s": 15.4133
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 3.0,
+              "waypoints": [
+                [
+                  1.8,
+                  3.0
+                ],
+                [
+                  6.9,
+                  -2.4
+                ]
+              ],
+              "speed": 0.52,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.6,
+              "waypoints": [
+                [
+                  6.9,
+                  2.6
+                ],
+                [
+                  1.8,
+                  -2.8
+                ]
+              ],
+              "speed": 0.64,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 2.6059,
+              "y0": -3.0352,
+              "p0": [
+                2.3,
+                -3.6
+              ],
+              "p1": [
+                6.2,
+                3.6
+              ],
+              "speed": 0.58,
+              "phase_s": 26.9549
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 4.6145,
+              "y0": -0.6729,
+              "p0": [
+                2.3,
+                3.6
+              ],
+              "p1": [
+                6.2,
+                -3.6
+              ],
+              "speed": 0.58,
+              "phase_s": 19.8959
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.8,
+              "waypoints": [
+                [
+                  1.8,
+                  2.8
+                ],
+                [
+                  6.9,
+                  -2.6
+                ]
+              ],
+              "speed": 0.62,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.8,
+              "waypoints": [
+                [
+                  6.9,
+                  2.8
+                ],
+                [
+                  1.8,
+                  -2.6
+                ]
+              ],
+              "speed": 0.56,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.7703,
+              "y0": -2.5456,
+              "p0": [
+                6.4,
+                -3.6
+              ],
+              "p1": [
+                2.1,
+                3.6
+              ],
+              "speed": 0.66,
+              "phase_s": 23.4063
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 3.5481,
+              "y0": -1.1753,
+              "p0": [
+                6.4,
+                3.6
+              ],
+              "p1": [
+                2.1,
+                -3.6
+              ],
+              "speed": 0.66,
+              "phase_s": 17.053
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.5,
+              "waypoints": [
+                [
+                  1.8,
+                  2.5
+                ],
+                [
+                  6.9,
+                  -2.9
+                ]
+              ],
+              "speed": 0.56,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 3.1,
+              "waypoints": [
+                [
+                  6.9,
+                  3.1
+                ],
+                [
+                  1.8,
+                  -2.3
+                ]
+              ],
+              "speed": 0.62,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 2.8099,
+              "y0": -2.3042,
+              "p0": [
+                2.0,
+                -3.6
+              ],
+              "p1": [
+                6.5,
+                3.6
+              ],
+              "speed": 0.7,
+              "phase_s": 21.9435
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.1393,
+              "y0": -1.4229,
+              "p0": [
+                2.0,
+                3.6
+              ],
+              "p1": [
+                6.5,
+                -3.6
+              ],
+              "speed": 0.7,
+              "phase_s": 15.8788
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 3.1,
+              "waypoints": [
+                [
+                  1.8,
+                  3.1
+                ],
+                [
+                  6.9,
+                  -2.3
+                ]
+              ],
+              "speed": 0.64,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.5,
+              "waypoints": [
+                [
+                  6.9,
+                  2.5
+                ],
+                [
+                  1.8,
+                  -2.9
+                ]
+              ],
+              "speed": 0.52,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.8214,
+              "y0": -2.7595,
+              "p0": [
+                6.3,
+                -3.6
+              ],
+              "p1": [
+                2.2,
+                3.6
+              ],
+              "speed": 0.62,
+              "phase_s": 25.0094
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 3.7061,
+              "y0": -0.9551,
+              "p0": [
+                6.3,
+                3.6
+              ],
+              "p1": [
+                2.2,
+                -3.6
+              ],
+              "speed": 0.62,
+              "phase_s": 18.3275
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.7,
+              "waypoints": [
+                [
+                  1.8,
+                  2.7
+                ],
+                [
+                  6.9,
+                  -2.7
+                ]
+              ],
+              "speed": 0.54,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.9,
+              "waypoints": [
+                [
+                  6.9,
+                  2.9
+                ],
+                [
+                  1.8,
+                  -2.5
+                ]
+              ],
+              "speed": 0.6,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 2.9081,
+              "y0": -2.0558,
+              "p0": [
+                1.9,
+                -3.6
+              ],
+              "p1": [
+                6.6,
+                3.6
+              ],
+              "speed": 0.74,
+              "phase_s": 20.6282
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.3449,
+              "y0": -1.6773,
+              "p0": [
+                1.9,
+                3.6
+              ],
+              "p1": [
+                6.6,
+                -3.6
+              ],
+              "speed": 0.74,
+              "phase_s": 14.8185
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 2.9,
+              "waypoints": [
+                [
+                  1.8,
+                  2.9
+                ],
+                [
+                  6.9,
+                  -2.5
+                ]
+              ],
+              "speed": 0.6,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.7,
+              "waypoints": [
+                [
+                  6.9,
+                  2.7
+                ],
+                [
+                  1.8,
+                  -2.7
+                ]
+              ],
+              "speed": 0.58,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 5.8903,
+              "y0": -3.108,
+              "p0": [
+                6.15,
+                -3.6
+              ],
+              "p1": [
+                2.35,
+                3.6
+              ],
+              "speed": 0.56,
+              "phase_s": 27.9049
+            },
+            {
+              "name": "dyn_obs_1",
+              "kind": "non_reactive",
+              "mode": "line_pingpong",
+              "x0": 3.935,
+              "y0": -0.5968,
+              "p0": [
+                6.15,
+                3.6
+              ],
+              "p1": [
+                2.35,
+                -3.6
+              ],
+              "speed": 0.56,
+              "phase_s": 20.6359
+            },
+            {
+              "name": "dyn_obs_2",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 1.8,
+              "y0": 3.3,
+              "waypoints": [
+                [
+                  1.8,
+                  3.3
+                ],
+                [
+                  6.9,
+                  -2.1
+                ]
+              ],
+              "speed": 0.57,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            },
+            {
+              "name": "dyn_obs_3",
+              "kind": "sfm",
+              "mode": "sfm_worker",
+              "x0": 6.9,
+              "y0": 2.3,
+              "waypoints": [
+                [
+                  6.9,
+                  2.3
+                ],
+                [
+                  1.8,
+                  -3.1
+                ]
+              ],
+              "speed": 0.55,
+              "fov_half_deg": 100.0,
+              "reaction_delay_s": 0.4,
+              "avoidance_share": 0.3,
+              "a_max": 0.6,
+              "inter_agent_min_d": 1.4,
+              "bounds": [
+                -0.3,
+                8.8,
+                -4.5,
+                4.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sudden_cut_in_stop": {
+      "world": "sudden_cut_in_stop",
+      "sdf": "sudden_cut_in_stop.sdf",
+      "kind": "non_reactive",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        9.5,
+        0.0,
+        0.0
+      ],
+      "t_opt_s": 19.0,
+      "timeout_s": 45.0,
+      "obstacle_radius_m": 0.25,
+      "walls": [
+        {
+          "name": "wall_north",
+          "cx": 5.0,
+          "cy": 1.6,
+          "sx": 13.0,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_south",
+          "cx": 5.0,
+          "cy": -1.6,
+          "sx": 13.0,
+          "sy": 0.2
+        },
+        {
+          "name": "wall_west",
+          "cx": -1.4,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 3.4
+        },
+        {
+          "name": "wall_east",
+          "cx": 11.4,
+          "cy": 0.0,
+          "sx": 0.2,
+          "sy": 3.4
+        }
+      ],
+      "seeds": [
+        {
+          "seed": 0,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 0.8,
+              "cut_trigger_robot_x": 1.5,
+              "cut_target": [
+                3.6,
+                -0.1
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 0.8889,
+              "cut_trigger_robot_x": 1.5889,
+              "cut_target": [
+                3.6889,
+                0.08
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 0.9778,
+              "cut_trigger_robot_x": 1.6778,
+              "cut_target": [
+                3.7778,
+                -0.06
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 3,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.0667,
+              "cut_trigger_robot_x": 1.7667,
+              "cut_target": [
+                3.8667,
+                0.04
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 4,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.1556,
+              "cut_trigger_robot_x": 1.8556,
+              "cut_target": [
+                3.9556,
+                -0.02
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 5,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.2444,
+              "cut_trigger_robot_x": 1.9444,
+              "cut_target": [
+                4.0444,
+                0.02
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 6,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.3333,
+              "cut_trigger_robot_x": 2.0333,
+              "cut_target": [
+                4.1333,
+                -0.04
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 7,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.4222,
+              "cut_trigger_robot_x": 2.1222,
+              "cut_target": [
+                4.2222,
+                0.06
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 8,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.5111,
+              "cut_trigger_robot_x": 2.2111,
+              "cut_target": [
+                4.3111,
+                -0.08
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        },
+        {
+          "seed": 9,
+          "obstacles": [
+            {
+              "name": "dyn_obs_0",
+              "kind": "non_reactive",
+              "mode": "cut_in_stop_exit",
+              "x0": 2.2,
+              "y0": -0.85,
+              "cruise_speed": 0.55,
+              "cruise_trigger_robot_x": 1.6,
+              "cut_trigger_robot_x": 2.3,
+              "cut_target": [
+                4.4,
+                0.1
+              ],
+              "cut_duration_s": 1.8,
+              "stop_duration_s": 3.0,
+              "exit_target": [
+                10.2,
+                -0.85
+              ],
+              "exit_speed": 0.75
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

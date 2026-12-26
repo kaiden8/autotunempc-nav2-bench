@@ -1,0 +1,11 @@
+<library path="autotunempc_nav2_plugin">
+  <class name="autotunempc::MpcNav2Controller"
+         type="autotunempc::MpcNav2Controller"
+         base_class_type="nav2_core::Controller">
+    <description>
+      AutoTuneMPC zero-Python C++20 Nav2 controller plugin wrapping autotunempc_core
+      (acados SQP-RTI + C99 fallback, curvature-aware velocity profiling, doorway reference nudging,
+      GoalChecker &amp; BT stall recovery integration).
+    </description>
+  </class>
+</library>

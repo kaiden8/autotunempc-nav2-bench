@@ -1,0 +1,66 @@
+AUTOTUNEMPC EVALUATION & BENCHMARK REPRODUCTION LICENSE
+=======================================================
+Copyright (c) 2026 Kaiden Field / AutoTuneMPC (https://autotunempc.com)
+SPDX-License-Identifier: LicenseRef-AutoTuneMPC-Evaluation
+
+1. SCOPE (NON-COMMERCIAL EVALUATION & BENCHMARK REPRODUCTION ONLY)
+This directory contains a static, pre-generated C++20 / ANSI C99 `acados` SQP-RTI
+controller artifact locked at engine commit `70b0d17f975666e3e06c91a895cb0434743889b6`
+(`v1.5.0`) for a single fixed simulation benchmark plant: the Clearpath Jackal
+`IcrSkidSteerModel` (`0.50 m/s` BARN / Nav2 platform speed cap, `0.05 s` step,
+`N = 30` horizon).
+
+Permission is granted free of charge solely to compile, inspect, and execute this
+fixed-plant package to reproduce the published `autotunempc-nav2-bench` ROS 2
+Jazzy Gazebo / BARN simulation benchmarks, inspect solver timing and zero-heap
+allocation behavior, and perform non-commercial academic research or evaluation.
+
+Custom-plant System Identification (SysID), automated weight tuning, custom
+kinematic/actuator bounds, or any commercial / product / fleet deployment require
+a paid export under the Indie & Prototype Pack ($15 one-time, `LICENSE-INDIE-RD.txt`
+for non-commercial single-robot R&D) or Commercial Production / Fleet License
+($499 one-time, `LICENSE-COMMERCIAL.txt` for commercial fleets):
+https://autotunempc.com/#pricing
+
+2. RESTRICTIONS
+This fixed-plant artifact is provided for non-commercial evaluation and benchmark
+reproduction ONLY. You may NOT:
+  (a) modify, retarget, translate, or feed this generated package — manually or
+      via automated or AI code-generation tools — to derive or deploy controllers
+      for custom robot plants or commercial systems without a paid AutoTuneMPC
+      license;
+  (b) deploy this package into commercial products, paid services, customer
+      robots, or production fleets without a paid Commercial License;
+  (c) redistribute this package as part of a competing MPC code-generation
+      service or commercial SDK; or
+  (d) remove or alter this license notice or `THIRD_PARTY_NOTICES.txt`.
+
+3. OFFLINE SIMULATION ARTIFACT & FUNCTIONAL-SAFETY EXCLUSION
+SIMULATION BENCHMARK ARTIFACT — NOT TUNED OR RATED FOR LIVE PHYSICAL HARDWARE.
+This controller was generated specifically for the Gazebo Harmonic / BARN
+simulation benchmark (`environment=SIMULATION`). It is NOT safety-rated and is
+NOT certified under ISO 10218, ISO 13482, ISO 13849, IEC 61508, ISO 26262,
+DO-178C, or any life-safety standard. Before operating any physical robot or
+powered actuator, the system integrator retains sole responsibility for hardware
+emergency-stop (E-stop) circuits, mechanical speed/torque limiters, tethered
+hardware-in-the-loop (HIL) verification, and independent safety layers.
+
+4. DISCLAIMER OF WARRANTIES ("AS IS")
+THIS PACKAGE, GENERATED CODE, AND PARAMETERS ARE PROVIDED "AS IS" AND "AS
+AVAILABLE," WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
+NON-INFRINGEMENT.
+
+5. LIMITATION OF LIABILITY
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL AUTOTUNEMPC,
+ITS OPERATOR, OR ANY AFFILIATE OR CONTRIBUTOR BE LIABLE FOR ANY INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES — INCLUDING
+PERSONAL INJURY, BODILY HARM, PROPERTY DAMAGE, EQUIPMENT DAMAGE, DATA LOSS, OR
+LOST PROFITS — ARISING OUT OF OR RELATING TO THIS PACKAGE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES. See full Terms of Service at
+https://autotunempc.com/terms.
+
+6. THIRD-PARTY COMPONENTS
+See `THIRD_PARTY_NOTICES.txt` and `THIRD_PARTY_LICENSES.txt` for upstream
+BSD-2-Clause notices covering `acados`, `HPIPM`, and `BLASFEO`. Generated C99
+expressions under `c_generated_code/` carry zero CasADi runtime dependency.
