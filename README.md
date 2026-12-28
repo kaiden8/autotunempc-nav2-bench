@@ -1,11 +1,11 @@
 # AutoTuneMPC Nav2 External Benchmark (`v1.5.0`, ROS 2 Jazzy + Clearpath Jackal)
 
-Standalone, Docker-reproducible external benchmark evaluating **AutoTuneMPC `v1.5.0`** (engine commit `70b0d17f975666e3e06c91a895cb0434743889b6`) head-to-head against untouched upstream **Nav2 MPPI** (`batch_size=1000`) and **Nav2 Regulated Pure Pursuit (RPP)** across **400 Gazebo Harmonic simulation trials** on ROS 2 Jazzy + Clearpath Jackal (`0.50 m/s` platform speed cap, `20 Hz` control loop):
+Standalone, Docker-reproducible external benchmark evaluating **AutoTuneMPC `v1.5.0`** (engine commit `70b0d17f975666e3e06c91a895cb0434743889b6`) head-to-head against untouched upstream **Nav2 MPPI** (`batch_size=1000`, the Nav2 Jazzy C++ stock default) and **Nav2 Regulated Pure Pursuit (RPP)** across **400 Gazebo Harmonic simulation trials** on ROS 2 Jazzy + Clearpath Jackal (`0.50 m/s` platform speed cap, `20 Hz` control loop):
 
 1. **Suite A — 250-Trial Dynamic-Obstacle Benchmark** (`5` interactive moving-cylinder scenarios × `10` deterministic seeds × `5` arms; velocity-controlled rigid cylinders with zero `SetEntityPose` teleportation and fail-fast termination on first contact $d_{\text{dyn}} \le 0\text{ m}$).
 2. **Suite B — 150-Trial Official 50-World BARN Challenge Sweep** (`range(0, 300, 6)` — every 6th BARN world across all 5 difficulty quintiles × `3` controllers, unmodified upstream `BARN_runner.launch.py` and `localization.yaml`).
 
-> **Simulation Notice (`environment=SIMULATION`):** All 400 trials in this repository are Gazebo Harmonic / BARN simulation results, **not** physical hardware measurements. For physical microcontroller (`ESP32-S3`, `STM32L4S5`, `ESP32-C6`, `STM32G070`) and x86_64 edge-SBC (`LattePanda Sigma`) benchmarks, see [autotunempc.com/benchmarks](https://autotunempc.com/benchmarks) and [kaiden8/autotunempc-examples](https://github.com/kaiden8/autotunempc-examples).
+> **Simulation Notice (`environment=SIMULATION`):** All 400 trials in this repository are Gazebo Harmonic / BARN simulation results, **not** physical hardware measurements. For the real-world **18.66 m loose-dirt 4WD skid-steer rover slalom** (`hardware_validation/`), physical microcontroller (`ESP32-S3`, `STM32L4S5`, `ESP32-C6`, `STM32G070`) and x86_64 edge-SBC (`LattePanda Sigma`) benchmarks, see [autotunempc.com/benchmarks](https://autotunempc.com/benchmarks) and [kaiden8/autotunempc-examples](https://github.com/kaiden8/autotunempc-examples).
 
 ---
 
@@ -64,12 +64,12 @@ Full per-trial CSV: [`results/barn_50world_trials.csv`](results/barn_50world_tri
 
 1. **3-Layer Local Architecture (Not Raw NMPC or CBF-QP Alone):**
    The `88.0%` (`44/50`) Tier-2 dynamic result comes from a **3-layer local stack**:
-   - **(a) `src/lidar_obstacle_tracker_cpp`** (Apache-2.0, `2.0%` mean CPU): clusters 2D `/scan` returns with Dietmayer adaptive thresholds, self-masks the Jackal chassis, and runs constant-velocity Kalman tracks with Mahalanobis gating to publish moving obstacle centroids and velocity vectors.
+   - **(a) `src/lidar_obstacle_tracker_cpp`** (Apache-2.0, `2.0%` mean CPU on the locked campaign): the published 400-trial Tier-2 arm used the original `v1.5.0` C++ tracker — Dietmayer adaptive thresholds, Jackal chassis self-mask, and 4-state constant-velocity Kalman tracks with Mahalanobis gating. The tree on disk now contains the later Sprint-1 sync: 2-mode IMM (static + constant velocity), 3D TF, and `/scan_static` masking. That IMM source is not a re-score of the locked CSVs; newer IMM + `/scan_static` tracker updates also live in [kaiden8/autotunempc-examples](https://github.com/kaiden8/autotunempc-examples).
    - **(b) `shape_crossing_yield_reference_noalloc`**: a zero-allocation predictive crossing-yield reference shaper inside the C++20 controller that detects impending ray-disk crossing conflicts along the horizon and smoothly modulates the local reference velocity to yield *before* entering the conflict zone (visible at `t = 6.2 s` in `fig3`).
    - **(c) `acados` SQP-RTI Receding-Horizon NMPC + Composite-CBF / Clamped-ACI Filter** (`17.5%` mean CPU): tracks the shaped reference under `IcrSkidSteerModel` kinematic/slew bounds while enforcing last-resort velocity safety constraints.
 
 2. **Stock MPPI (`B=1000`) Parity & `autotunempc_scan_only` Ablation:**
-   Baseline configs follow the locked protocol in [`docs/nav2_benchmark_protocol.md`](docs/nav2_benchmark_protocol.md) (`batch_size=1000`, `time_steps=56`, stock Humble/Jazzy critic weights). When `lidar_obstacle_tracker_cpp` is disabled, **`autotunempc_scan_only` (`18/50 = 36.0%`, `17.2%` CPU) ties stock Nav2 MPPI (`18/50 = 36.0%`, `19.2%` CPU)**. Without explicit obstacle velocity tracks, receding-horizon NMPC over instantaneous LiDAR/costmap cells alone does *not* outperform stock MPPI on crossing obstacles; adding the 2.0%-CPU C++20 tracker unlocks `+52` percentage points (`36.0% -> 88.0%`) at virtually identical total CPU (`19.5%` vs `19.2%`).
+   Baseline configs follow the locked protocol in [`docs/nav2_benchmark_protocol.md`](docs/nav2_benchmark_protocol.md) (`batch_size=1000` is the Nav2 Jazzy C++ stock default, not the 30 Hz YAML example `B=2000`; `time_steps=56`; stock Humble/Jazzy critic weights). When `lidar_obstacle_tracker_cpp` is disabled, **`autotunempc_scan_only` (`18/50 = 36.0%`, `17.2%` CPU) ties stock Nav2 MPPI (`18/50 = 36.0%`, `19.2%` CPU)**. Without explicit obstacle velocity tracks, receding-horizon NMPC over instantaneous LiDAR/costmap cells alone does *not* outperform stock MPPI on crossing obstacles; adding the 2.0%-CPU C++20 tracker unlocks `+52` percentage points (`36.0% -> 88.0%`) at virtually identical total CPU (`19.5%` vs `19.2%`).
 
 3. **Static BARN Winner (`43/50` RPP vs `42/50` AutoTuneMPC) & World 264 Corner Clip:**
    On static cluttered BARN worlds where the global A* path is already collision-free and obstacles do not move, **stock Nav2 RPP wins completion rate (`43/50` vs `42/50`), BARN score (`0.1603` vs `0.1451`), traversal speed (`32.48 s` vs `37.21 s` succeeded mean), and CPU (`11.03%` vs `13.06%`)** with zero model calibration. In addition, AutoTuneMPC recorded **1 static collision on BARN World 264** (hardest `240–299` quintile, at `22.94 s`) where a corner of the rectangular `0.508 m × 0.432 m` Clearpath Jackal footprint clipped a tight obstacle turn under circular (`inscribed_radius_m: 0.216`) corridor hysteresis, whereas RPP and MPPI had `0` static collisions.
@@ -88,7 +88,7 @@ Full per-trial CSV: [`results/barn_50world_trials.csv`](results/barn_50world_tri
 ## Standalone Reproduction (Zero External Repo Dependencies)
 
 Everything required to compile and run both Jazzy suites is self-contained in this repository:
-- `src/lidar_obstacle_tracker_cpp/` — Apache-2.0 C++20 2D LiDAR clustering & Kalman obstacle tracker.
+- `src/lidar_obstacle_tracker_cpp/` — Apache-2.0 C++ 2D LiDAR clustering and IMM obstacle tracker (`/scan_static`). The locked 400-trial tables used the original `v1.5.0` constant-velocity Kalman tracker.
 - `vendor/barn_jackal_v1.5.0/autotunempc_cpp_controller/` — Locked `70b0d17` (`v1.5.0`) C++20 `acados` SQP-RTI Nav2 controller for the `0.50 m/s` Clearpath Jackal simulation plant (`LICENSE-EVALUATION.txt`).
 - `docs/nav2_benchmark_protocol.md` — Locked upstream Nav2 MPPI and RPP baseline parameter protocol.
 
